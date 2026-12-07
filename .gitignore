@@ -1,0 +1,9 @@
+node_modules/
+dist/
+.reference/
+test-results/
+playwright-report/
+.vercel/
+.env
+.env.local
+.env.*.local

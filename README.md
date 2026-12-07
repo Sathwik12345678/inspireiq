@@ -95,7 +95,7 @@ Gallery photos retain their original source links in the viewer. Original poster
 
 ## Deployment and verification
 
-Deploy **`dist/`** after `npm run build`, not the raw source. `vercel.json` configures the build and application route fallback. `public/_redirects` supports Netlify. Other hosts should serve `index.html` for application routes and serve assets, fonts, and materials as static files.
+For a Vercel Git deployment, commit the source files, `package.json`, `package-lock.json`, and `vercel.json`; Vercel installs dependencies and builds `dist/` itself. Do not commit `node_modules/`, `dist/`, or `.env.local`. In Vercel project settings, add `VITE_SUPABASE_URL` and `VITE_SUPABASE_PUBLISHABLE_KEY` for Production, then redeploy. `vercel.json` configures the build and application route fallback. For a manual static deployment elsewhere, upload **`dist/`** after `npm run build`. `public/_redirects` supports Netlify. Other hosts should serve `index.html` for application routes and serve assets, fonts, and materials as static files.
 
 Browser checks cover desktop/mobile routes, navigation/history, legacy links, class filtering, material filtering/preview/download, review attribution and scrolling, reduced motion, gallery controls, and WhatsApp handoff. Live Supabase writes and live lead delivery require backend setup and are not verified by these local checks.
 
