@@ -83,10 +83,18 @@ export function Header({ onEnquire, theme, latestPaper }) {
       >
         <Link className="logo" to="/" aria-label="Inspire home">
           <img
-            src="/assets/inspire-logo.png"
+            className="logo-image logo-image--light"
+            src="/assets/inspire-logo-light.png"
             alt="Inspire Educational Institutions — Learn to Lead, Since 2013"
             width="170"
-            height="46"
+            height="61"
+          />
+          <img
+            className="logo-image logo-image--dark"
+            src="/assets/inspire-logo-dark.png"
+            alt="Inspire Educational Institutions — Learn to Lead, Since 2013"
+            width="170"
+            height="61"
           />
         </Link>
         <nav
@@ -134,10 +142,12 @@ export function Footer({ onEnquire, showContactControls = true }) {
       <footer>
         <div className="wrap footergrid">
           <div>
-            <Link className="logo footer-logo" to="/">
+            <Link className="logo footer-logo" to="/" aria-label="Inspire home">
               <img
-                src="/assets/inspire-logo.png"
+                src="/assets/inspire-logo-dark.png"
                 alt="Inspire Educational Institutions"
+                width="210"
+                height="75"
               />
             </Link>
             <p>
