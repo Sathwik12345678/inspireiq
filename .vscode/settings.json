@@ -1,0 +1,10 @@
+{
+  "terminal.integrated.defaultProfile.windows": "Command Prompt",
+  "git.enabled": false,
+  "terminal.integrated.profiles.windows": {
+    "Command Prompt": {
+      "path": "${env:windir}\\System32\\cmd.exe",
+      "args": []
+    }
+  }
+}
