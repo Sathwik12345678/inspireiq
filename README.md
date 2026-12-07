@@ -71,7 +71,7 @@ Run the latest `supabase-setup.sql` in the project SQL Editor to create the `sit
 
 ## Supabase content manager
 
-The project URL and publishable key are configured in the local `.env.local`. Keep that file private. This is a Vite React app, so browser configuration uses `VITE_SUPABASE_URL` and `VITE_SUPABASE_PUBLISHABLE_KEY`. Set the same values in your deployment provider and rebuild there. `@supabase/supabase-js` and `@supabase/ssr` are installed; this client-rendered app uses `supabase-js` directly. The `@supabase/supabase-client-nextjs` shadcn block is for Next.js and does not fit this app.
+The local `.env.local` stays private. Production builds also include the browser-safe project URL and publishable key from `.env.production`; neither file contains a service-role key. This is a Vite React app, so browser configuration uses `VITE_SUPABASE_URL` and `VITE_SUPABASE_PUBLISHABLE_KEY`. You can override the production values in your deployment provider and rebuild there. `@supabase/supabase-js` and `@supabase/ssr` are installed; this client-rendered app uses `supabase-js` directly. The `@supabase/supabase-client-nextjs` shadcn block is for Next.js and does not fit this app.
 
 To activate the admin account:
 
@@ -95,7 +95,7 @@ Gallery photos retain their original source links in the viewer. Original poster
 
 ## Deployment and verification
 
-For a Vercel Git deployment, commit the source files, `package.json`, `package-lock.json`, and `vercel.json`; Vercel installs dependencies and builds `dist/` itself. Do not commit `node_modules/`, `dist/`, or `.env.local`. In Vercel project settings, add `VITE_SUPABASE_URL` and `VITE_SUPABASE_PUBLISHABLE_KEY` for Production, then redeploy. `vercel.json` configures the build and application route fallback. For a manual static deployment elsewhere, upload **`dist/`** after `npm run build`. `public/_redirects` supports Netlify. Other hosts should serve `index.html` for application routes and serve assets, fonts, and materials as static files.
+For a Vercel Git deployment, commit the source files, `package.json`, `package-lock.json`, `.env.production`, and `vercel.json`; Vercel installs dependencies and builds `dist/` itself. Do not commit `node_modules/`, `dist/`, or `.env.local`. Override the browser-safe Supabase values in Vercel project settings if they change, then redeploy. `vercel.json` configures the build and application route fallback. For a manual static deployment elsewhere, upload **`dist/`** after `npm run build`. `public/_redirects` supports Netlify. Other hosts should serve `index.html` for application routes and serve assets, fonts, and materials as static files.
 
 Browser checks cover desktop/mobile routes, navigation/history, legacy links, class filtering, material filtering/preview/download, review attribution and scrolling, reduced motion, gallery controls, and WhatsApp handoff. Live Supabase writes and live lead delivery require backend setup and are not verified by these local checks.
 
